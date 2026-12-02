@@ -2,12 +2,12 @@
 
 `serve-handler@6.1.7.patch` changes only the minimatch import to its documented
 named CommonJS export. The version-scoped workspace override selects the official
-`minimatch@11.0.3` release only for this parent. The matcher implementation and
+`minimatch@11.0.8` release only for this parent. The matcher implementation and
 serve-handler's error handling remain upstream code.
 
 This removes the legacy minimatch resolution affected by
 [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
-The API follows the [minimatch 11 documentation](https://github.com/isaacs/minimatch/tree/v11.0.3#usage).
+The API follows the [minimatch 11 documentation](https://github.com/isaacs/minimatch/tree/v11.0.8#usage).
 Generate and register the patch with [pnpm patch](https://pnpm.io/10.x/cli/patch)
 and [patch-commit](https://pnpm.io/10.x/cli/patch-commit); dependency changes belong
 in [parent-scoped overrides](https://pnpm.io/10.x/settings#overrides), rather than
