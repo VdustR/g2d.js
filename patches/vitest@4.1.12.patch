@@ -1,0 +1,28 @@
+diff --git a/dist/chunks/cli-api.B0Pz1_R7.js b/dist/chunks/cli-api.B0Pz1_R7.js
+--- a/dist/chunks/cli-api.B0Pz1_R7.js
++++ b/dist/chunks/cli-api.B0Pz1_R7.js
+@@ -8248,14 +8248,6 @@
+ 	return stream;
+ }
+ 
+-requireStream();
+-
+-requireReceiver();
+-
+-requireSender();
+-
+-requireWebsocket();
+-
+ var subprotocol;
+ var hasRequiredSubprotocol;
+ 
+@@ -8888,8 +8880,7 @@
+ 	return websocketServer;
+ }
+ 
+-var websocketServerExports = requireWebsocketServer();
+-var WebSocketServer = /*@__PURE__*/getDefaultExportFromCjs(websocketServerExports);
++import { WebSocketServer } from 'ws';
+ 
+ async function createViteServer(inlineConfig) {
+ 	// Vite prints an error (https://github.com/vitejs/vite/issues/14328)
