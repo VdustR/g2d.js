@@ -1,0 +1,40 @@
+name: Windows documentation subprocess
+
+on:
+  pull_request:
+    paths:
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/windows-subprocess.yml
+
+permissions:
+  contents: read
+
+jobs:
+  subprocess:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20.19.0"
+      - run: corepack pnpm install --frozen-lockfile
+      - name: Exercise the documentation toolchain's subprocess runner
+        working-directory: packages/doc
+        shell: 'node {0}'
+        run: |
+          const assert = require('node:assert/strict')
+          const { createRequire } = require('node:module')
+          const { resolve } = require('node:path')
+          const doc = createRequire(resolve('package.json'))
+          const core = createRequire(doc.resolve('@docusaurus/core/package.json'))
+          const execa = core('execa')
+          const { mkdirSync, writeFileSync } = require('node:fs')
+          const fixture = resolve(process.env.RUNNER_TEMP, 'project with spaces')
+          mkdirSync(fixture)
+          writeFileSync(resolve(fixture, 'tsconfig.json'), JSON.stringify({ files: ['index.ts'] }))
+          writeFileSync(resolve(fixture, 'index.ts'), 'export {}')
+          const tsc = resolve('node_modules/.bin/tsc.cmd')
+          const result = execa.sync(tsc, ['--project', fixture, '--showConfig'])
+          assert.deepEqual(JSON.parse(result.stdout).files, ['./index.ts'])
+          assert.throws(() => execa.sync('g2d-missing-executable'), { exitCode: 1 })

@@ -4,7 +4,7 @@ packages:
 overrides:
   body-parser: 1.20.9
   compression: 1.8.2
-  cross-spawn@7: 7.1.0
+  cross-spawn@7: 7.1.2
   fast-uri: 3.1.9
   follow-redirects: 1.16.2
   http-proxy-middleware@2: 2.0.12
@@ -21,7 +21,7 @@ overrides:
   tinypool: 2.1.2
   uuid: 11.1.1
   vite: 8.4.1
-  websocket-driver@0.7: 0.8.2
+  websocket-driver@0.7: 0.8.3
   ws@7: 7.5.14
   ws@8: 8.23.0
 packageExtensions:
